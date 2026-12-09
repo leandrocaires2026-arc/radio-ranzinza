@@ -26,21 +26,21 @@
 
     <style>
         :root {
-            /* PALETA PANTONE AZUL DA IMAGEM */
-            --sample-solid-color: #03152e;      /* PMS 2767 - Azul Marinho Profundo */
-            --neon-teal: #00a9e0;               /* PMS 298 - Azul Ciano Vibrante */
-            --neon-blue: #0033a0;               /* PMS 286 - Azul Royal Intenso */
-            --neon-silver: #9bcbeb;             /* PMS 277 - Azul Celeste Claro */
-            --neon-green: #00b5e2;              /* PMS 2985 - Azul Turquesa Luminoso */
-            --neon-yellow: #7ba4db;             /* PMS 2718 - Azul Pervinca Claro */
-            --custom-sample-color: #00205b;     /* PMS 281 - Azul Marinho Estrutural */
+            /* PALETA NEON DA IMAGEM */
+            --sample-solid-color: #091221;
+            --neon-teal: #0585e6;
+            --neon-blue: #0236a5;
+            --neon-silver: #7cc4fa;
+            --neon-green: #0585e6;
+            --neon-yellow: #fe0369;
+            --custom-sample-color: #0236a5;
             --text-main: #ffffff;
-            --text-muted: #9bcbeb;              /* PMS 277 */
-            --thick-border: 5px solid #0033a0;  /* Borda PMS 286 */
+            --text-muted: #7cc4fa;
+            --thick-border: 5px solid #0236a5;
         }
         body {
             font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #020813;
+            background-color: #091221;
             color: var(--text-main);
             margin: 0;
             padding: 25px;
@@ -56,10 +56,11 @@
             content: '';
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #020813;
-            background-image: url('background.jpg');
-            background-repeat: repeat;
-            background-size: 320px 320px;
+            background-color: #091221;
+            background-image: url('fundodois.jfif');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
             z-index: -2;
         }
         
@@ -75,8 +76,8 @@
             border-radius: 14px;
             overflow: hidden;
             border: var(--thick-border);
-            background: #03152e;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 10px rgba(155, 203, 235, 0.15);
+            background: #091221;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 10px rgba(124, 196, 250, 0.15);
         }
         header img {
             width: 100%; height: 100%;
@@ -91,10 +92,10 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            background: rgba(0, 32, 91, 0.88);
+            background: rgba(9, 18, 33, 0.88);
             padding: 15px 30px;
             border-radius: 8px;
-            border: 2px solid #005eb8;
+            border: 2px solid #0585e6;
             backdrop-filter: blur(6px);
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
         }
@@ -103,7 +104,7 @@
             margin: 0 0 5px 0;
             font-size: 2rem;
             color: #ffffff;
-            text-shadow: 0 0 12px rgba(0, 169, 224, 0.85);
+            text-shadow: 0 0 12px rgba(5, 133, 230, 0.85);
             letter-spacing: 2px;
         }
         .header-content p {
@@ -129,7 +130,7 @@
             background-color: var(--sample-solid-color);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(155, 203, 235, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
             border: var(--thick-border);
             position: relative;
             overflow: hidden;
@@ -141,7 +142,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0072ce;
+            background: #0585e6;
             z-index: 3;
         }
 
@@ -181,8 +182,8 @@
             text-align: left;
         }
         .pix-key-box {
-            background: #020813;
-            border: 2px solid #005eb8;
+            background: #091221;
+            border: 2px solid #0585e6;
             border-radius: 8px;
             padding: 8px 10px;
             margin-bottom: 10px;
@@ -206,8 +207,8 @@
             width: 100%;
             padding: 9px 12px;
             border-radius: 8px;
-            border: 2px solid #0072ce;
-            background: #0033a0;
+            border: 2px solid #0585e6;
+            background: #0236a5;
             color: #ffffff;
             font-weight: 700;
             font-size: 0.92rem;
@@ -215,7 +216,7 @@
             transition: background 0.2s;
         }
         .pix-copy-btn:hover {
-            background: #005eb8;
+            background: #fe0369;
         }
         
         h3 { 
@@ -228,11 +229,11 @@
         .column-wrapper { display: flex; flex-direction: column; justify-content: space-between; }
         
         .player-box {
-            background: radial-gradient(circle at center, rgba(0, 32, 91, 0.95) 0%, rgba(3, 21, 46, 0.98) 100%);
+            background: radial-gradient(circle at center, rgba(2, 54, 165, 0.95) 0%, rgba(9, 18, 33, 0.98) 100%);
             text-align: center;
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(155, 203, 235, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
             border: var(--thick-border);
             position: relative;
             overflow: hidden;
@@ -242,12 +243,12 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0072ce;
+            background: #0585e6;
         }
         .player-box h2 {
             font-family: 'Orbitron', sans-serif;
             color: var(--neon-teal);
-            text-shadow: 0 0 10px rgba(0, 169, 224, 0.5);
+            text-shadow: 0 0 10px rgba(5, 133, 230, 0.5);
             margin-top: 0;
             font-size: 1.25rem;
         }
@@ -256,7 +257,7 @@
             font-weight: 600;
             font-size: 1.05rem;
             margin-bottom: 12px;
-            text-shadow: 0 0 6px rgba(0, 169, 224, 0.5);
+            text-shadow: 0 0 6px rgba(5, 133, 230, 0.5);
         }
         .equalizer {
             display: flex;
@@ -273,10 +274,10 @@
             animation: bounce 1.2s infinite ease-in-out alternate;
         }
         .bar:nth-child(2) { animation-delay: 0.2s; background: var(--neon-silver); }
-        .bar:nth-child(3) { animation-delay: 0.4s; background: #0072ce; }
+        .bar:nth-child(3) { animation-delay: 0.4s; background: #0585e6; }
         .bar:nth-child(4) { animation-delay: 0.1s; background: var(--neon-yellow); }
         .bar:nth-child(5) { animation-delay: 0.3s; background: var(--neon-teal); }
-        .bar:nth-child(6) { animation-delay: 0.5s; background: #1d428a; }
+        .bar:nth-child(6) { animation-delay: 0.5s; background: #0236a5; }
 
         @keyframes bounce {
             0% { height: 8px; }
@@ -284,8 +285,8 @@
         }
 
         .volume-control-box {
-            background: rgba(3, 21, 46, 0.85);
-            border: 2px solid #005eb8;
+            background: rgba(9, 18, 33, 0.85);
+            border: 2px solid #0585e6;
             border-radius: 10px;
             padding: 10px 15px;
             margin: 15px auto;
@@ -306,9 +307,9 @@
             width: 100%;
             height: 6px;
             border-radius: 3px;
-            background: #020813;
+            background: #091221;
             outline: none;
-            border: 1px solid #005eb8;
+            border: 1px solid #0585e6;
         }
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
@@ -324,7 +325,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            background: #001a4d;
+            background: #0236a5;
             border: var(--thick-border);
             border-radius: 16px;
             padding: 20px;
@@ -337,10 +338,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: rgba(3, 18, 42, 0.92);
+            background: rgba(9, 18, 33, 0.92);
             padding: 15px;
             border-radius: 12px;
-            border: 2px solid #005eb8;
+            border: 2px solid #0585e6;
         }
         .telemetry-label {
             font-family: 'Orbitron', sans-serif;
@@ -354,9 +355,9 @@
         
         .analog-clock {
             width: 140px; height: 140px;
-            background: radial-gradient(circle, #00205b 0%, #020813 85%);
-            border: 6px solid #0033a0;
-            outline: 3px solid #0072ce;
+            background: radial-gradient(circle, #0236a5 0%, #091221 85%);
+            border: 6px solid #0236a5;
+            outline: 3px solid #0585e6;
             border-radius: 50%;
             position: relative;
             display: flex;
@@ -368,17 +369,17 @@
         .tick {
             position: absolute; top: 50%; left: 50%;
             width: 2px; height: 6px;
-            background: rgba(155, 203, 235, 0.35);
+            background: rgba(124, 196, 250, 0.35);
             transform-origin: 0 -50px;
         }
         .tick.major {
             width: 3.5px; height: 10px;
             background: #ffffff;
-            box-shadow: 0 0 6px rgba(155, 203, 235, 0.6);
+            box-shadow: 0 0 6px rgba(124, 196, 250, 0.6);
         }
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; border-radius: 4px; }
-        .hour-hand { width: 4.5px; height: 30px; background: var(--neon-yellow); box-shadow: 0 0 8px rgba(123, 164, 219, 0.8); transform: translateX(-50%) rotate(0deg); }
-        .minute-hand { width: 3.5px; height: 44px; background: var(--neon-silver); box-shadow: 0 0 8px rgba(155, 203, 235, 0.8); transform: translateX(-50%) rotate(0deg); }
+        .hour-hand { width: 4.5px; height: 30px; background: var(--neon-yellow); box-shadow: 0 0 8px rgba(254, 3, 105, 0.8); transform: translateX(-50%) rotate(0deg); }
+        .minute-hand { width: 3.5px; height: 44px; background: var(--neon-silver); box-shadow: 0 0 8px rgba(124, 196, 250, 0.8); transform: translateX(-50%) rotate(0deg); }
         .second-hand { width: 1.5px; height: 50px; background: var(--neon-teal); box-shadow: 0 0 8px var(--neon-teal); transform: translateX(-50%) rotate(0deg); }
         .clock-center {
             position: absolute; top: 50%; left: 50%;
@@ -398,7 +399,7 @@
             backdrop-filter: blur(8px);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(155, 203, 235, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
             border: var(--thick-border);
             position: relative;
             overflow: hidden;
@@ -408,17 +409,17 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0072ce;
+            background: #0585e6;
         }
         .chat-messages {
             flex: 1;
-            background: rgba(2, 12, 27, 0.9);
+            background: rgba(9, 18, 33, 0.9);
             border-radius: 8px;
             padding: 10px;
             overflow-y: auto;
             margin-bottom: 10px;
             font-size: 0.92rem;
-            border: 2px solid #0033a0;
+            border: 2px solid #0236a5;
             text-align: left;
             height: 180px;
         }
@@ -430,20 +431,20 @@
             border: none; 
             font-size: 0.95rem; 
         }
-        input { flex: 1; background: #020813; color: white; border: 2px solid #005eb8; }
-        input:focus { outline: none; border-color: var(--neon-teal); box-shadow: 0 0 8px rgba(0, 169, 224, 0.5); }
+        input { flex: 1; background: #091221; color: white; border: 2px solid #0585e6; }
+        input:focus { outline: none; border-color: var(--neon-teal); box-shadow: 0 0 8px rgba(5, 133, 230, 0.5); }
         
         button.chat-btn {
-            background: #0033a0;
+            background: #0236a5;
             color: #ffffff;
             cursor: pointer;
             font-weight: bold;
-            border: 2px solid #0072ce;
+            border: 2px solid #0585e6;
         }
-        button.chat-btn:hover { background: #005eb8; }
+        button.chat-btn:hover { background: #fe0369; }
         
         .admin-panel {
-            background: #020c1b;
+            background: #091221;
             border: 2px solid var(--neon-teal);
             border-radius: 8px;
             padding: 12px;
@@ -464,7 +465,7 @@
         .admin-toggle:hover { color: var(--neon-teal); }
 
         .admin-visitor-counter {
-            background: rgba(0, 169, 224, 0.1);
+            background: rgba(5, 133, 230, 0.1);
             border: 1px dashed var(--neon-teal);
             padding: 8px 12px;
             border-radius: 6px;
@@ -484,19 +485,19 @@
 
         .external-platforms { margin-top: 15px; display: flex; justify-content: center; gap: 12px; }
         .platform-btn {
-            background: #020c1b; color: white; padding: 8px 14px;
+            background: #091221; color: white; padding: 8px 14px;
             border-radius: 6px; text-decoration: none; font-size: 0.88rem;
-            font-weight: bold; border: 2px solid #005eb8;
+            font-weight: bold; border: 2px solid #0585e6;
             display: inline-flex; align-items: center; gap: 6px;
         }
-        .platform-btn.soundcloud:hover { background: #005eb8; }
-        .platform-btn.spotify:hover { background: #0072ce; }
+        .platform-btn.soundcloud:hover { background: #fe0369; }
+        .platform-btn.spotify:hover { background: #0585e6; }
         
         .radio-banner {
             width: 100%; height: 200px;
             border-radius: 14px; overflow: hidden;
             border: var(--thick-border); position: relative;
-            background: #03152e; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            background: #091221; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
         }
         .radio-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) brightness(0.7) saturate(130%); }
 
@@ -504,7 +505,7 @@
             width: 100%; height: 440px;
             border-radius: 14px; overflow: hidden;
             border: var(--thick-border); position: relative;
-            background: #03152e; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+            background: #091221; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
             margin-bottom: 20px;
         }
         .side-art-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) saturate(150%) brightness(0.85); }
@@ -520,18 +521,18 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             width: 100%; padding: 10px; border-radius: 8px; text-decoration: none;
             font-weight: bold; font-size: 0.9rem; color: #ffffff; box-sizing: border-box;
-            border: 2px solid #0072ce; margin-top: 15px; background: #0033a0;
+            border: 2px solid #0585e6; margin-top: 15px; background: #0236a5;
         }
         .side-profile-btn:hover { opacity: 0.9; }
         .info-box { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
 
         .share-modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 8, 19, 0.88); backdrop-filter: blur(5px);
+            background: rgba(9, 18, 33, 0.88); backdrop-filter: blur(5px);
             display: none; align-items: center; justify-content: center; z-index: 999;
         }
         .share-modal-card {
-            background: rgba(3, 21, 46, 0.96); border: var(--thick-border); border-radius: 14px;
+            background: rgba(9, 18, 33, 0.96); border: var(--thick-border); border-radius: 14px;
             padding: 25px; width: 90%; max-width: 400px; text-align: center;
             box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
         }
@@ -539,12 +540,12 @@
         .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; }
         .share-option-btn {
             font-family: 'Rajdhani', sans-serif;
-            background: #020c1b; color: white; border: 2px solid #005eb8; padding: 10px;
+            background: #091221; color: white; border: 2px solid #0585e6; padding: 10px;
             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; width: 100%; box-sizing: border-box;
         }
-        .share-option-btn:hover { background: rgba(0, 169, 224, 0.18); }
-        .share-close-btn { background: var(--neon-teal); color: #020813; border: 2px solid #005eb8; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
+        .share-option-btn:hover { background: rgba(5, 133, 230, 0.18); }
+        .share-close-btn { background: var(--neon-teal); color: #091221; border: 2px solid #0585e6; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
 
 
         /* --------------------------------------------------------------------------
@@ -628,11 +629,11 @@
             <h3>🌐 Partilhar Rádio Ranzinza</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Escolha a rede social:</p>
             <div class="share-grid">
-                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #9bcbeb;">🟢 WhatsApp</a>
-                <a href="#" id="shareFacebook" target="_blank" class="share-option-btn" style="color: #7ba4db;">🔵 Facebook</a>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #00a9e0;">📸 Instagram</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #9bcbeb;">🎵 TikTok</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #00b5e2;">⚡ Kwai</button>
+                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #7cc4fa;">🟢 WhatsApp</a>
+                <a href="#" id="shareFacebook" target="_blank" class="share-option-btn" style="color: #fe0369;">🔵 Facebook</a>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #0585e6;">📸 Instagram</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #7cc4fa;">🎵 TikTok</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #0585e6;">⚡ Kwai</button>
                 <a href="#" id="shareThreads" target="_blank" class="share-option-btn" style="color: #ffffff;">🧵 Threads</a>
             </div>
             <button class="share-option-btn" onclick="copiarLinkRadio()" style="color: var(--neon-silver); margin-bottom: 10px; justify-content: center;">📋 Copiar Link Direto</button>
@@ -723,14 +724,14 @@
                         <button onclick="ligarSomOuvinte()" style="
                             font-family: 'Orbitron', sans-serif;
                             background: var(--neon-teal);
-                            color: #020813;
+                            color: #091221;
                             border: none;
                             padding: 12px 24px;
                             border-radius: 8px;
                             font-weight: bold;
                             font-size: 0.9rem;
                             cursor: pointer;
-                            box-shadow: 0 0 15px rgba(0, 169, 224, 0.5);
+                            box-shadow: 0 0 15px rgba(5, 133, 230, 0.5);
                             transition: 0.2s;
                         ">
                             ▶ LIGAR O SOM DA TRANSMISSÃO
@@ -761,8 +762,8 @@
                     <div style="margin-top: 15px; text-align: center;">
                         <button onclick="abrirModalPartilha()" style="
                             font-family: 'Rajdhani', sans-serif;
-                            background: #0033a0; color: #ffffff;
-                            border: 2px solid #0072ce; padding: 10px 18px;
+                            background: #0236a5; color: #ffffff;
+                            border: 2px solid #0585e6; padding: 10px 18px;
                             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
                             display: inline-flex; align-items: center; gap: 8px;
                         ">
@@ -1275,7 +1276,7 @@
             const messages = document.getElementById('chatMessages');
             if(input && input.value.trim() !== '' && messages) {
                 const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: var(--neon-teal); text-shadow: 0 0 8px rgba(0, 169, 224, 0.6);">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
+                p.innerHTML = `<strong style="color: var(--neon-teal); text-shadow: 0 0 8px rgba(5, 133, 230, 0.6);">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
                 messages.appendChild(p);
                 input.value = '';
                 messages.scrollTop = messages.scrollHeight;
