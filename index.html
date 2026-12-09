@@ -145,14 +145,19 @@
             z-index: 3;
         }
 
-        .card-top {
-            min-height: 230px;
+        .spotify-embed-card {
+            padding: 12px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 30px 20px;
+        }
+
+        .spotify-embed-card iframe {
+            display: block;
+            width: 100%;
+            height: 352px;
+            border-radius: 12px;
         }
 
         .side-profile-card {
@@ -592,7 +597,7 @@
             }
 
             /* Oculta elementos secundários no modo mobile retrato estreito para focar na experiência da rádio */
-            .side-panel > .solid-color-card:not(:first-child), 
+            .side-panel > .donation-card, 
             .side-art-banner, 
             .radio-banner {
                 display: none;
@@ -649,9 +654,9 @@
         <!-- COLUNA ESQUERDA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <div class="solid-color-card card-top">
-                    <h3 style="color: var(--neon-teal); font-size: 1.25rem; margin-bottom: 12px;">RÁDIO RANZINZA</h3>
-                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem; color: #ffffff; line-height: 1.4;">Uma nova conexão com o futuro</p>
+                <!-- 1º QUADRO DE CIMA PARA BAIXO (ESQUERDA) - SPOTIFY EMBED 1 -->
+                <div class="solid-color-card spotify-embed-card">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0hXLbaCqIXoNVheEmioD0t?utm_source=generator&si=25b8d5905eac4ea1" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
 
                 <div class="solid-color-card side-profile-card donation-card" style="padding: 15px;">
@@ -805,13 +810,9 @@
         <!-- COLUNA DIREITA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <div class="solid-color-card card-top">
-                    <h3 style="color: var(--neon-teal); margin-bottom: 8px;">🌌 Estúdio Teal</h3>
-                    <p class="info-box" style="margin-bottom: 10px;">Masterização independente, ajustes finos de frequência e imersão total.</p>
-                    <div class="schedule-block" style="border-left: 4px solid var(--neon-teal); padding-left: 8px; margin-top: 6px; text-align: left;">
-                        <div style="font-weight: bold; color: var(--neon-teal); margin-bottom: 2px;">🎚️ Alta Fidelidade</div>
-                        <p class="info-box" style="margin: 0;">Frequências a 432Hz.</p>
-                    </div>
+                <!-- 1º QUADRO DE CIMA PARA BAIXO (DIREITA) - SPOTIFY EMBED 2 -->
+                <div class="solid-color-card spotify-embed-card">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2mNEyo2OFa3hRNhNdXlDRa?utm_source=generator&si=42164c6c57fc42fb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
 
                 <div class="solid-color-card side-profile-card donation-card" style="padding: 15px;">
