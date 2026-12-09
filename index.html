@@ -13,6 +13,7 @@
     <!-- SDK DO FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 
     <!-- METADADOS DE PARTILHA (OPEN GRAPH) -->
     <meta property="og:title" content="Rádio Ranzinza // Custom Studio">
@@ -853,6 +854,7 @@
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
+        const auth = firebase.auth();
 
         const blocoNewAge = [
             { title: "Gentele Strom (1) (1)", url: "Gentele%20Strom%20(1)%20(1).mp3", duration: 210 },
@@ -1091,39 +1093,57 @@
             if (!sessionStorage.getItem('visitante_contado')) {
                 db.runTransaction((transaction) => {
                     return transaction.get(docRef).then((doc) => {
-                        let novoTotal = 120;
-                        if (doc.exists) {
+                        let novoTotal = 121;
+                        if (doc.exists && typeof doc.data().total === 'number') {
                             novoTotal = doc.data().total + 1;
                         }
-                        transaction.set(docRef, { total: novoTotal });
+                        transaction.set(docRef, { total: novoTotal }, { merge: true });
                         return novoTotal;
                     });
-                }).then((totalAtualizado) => {
-                    document.getElementById('visitorCountDisplay').innerText = totalAtualizado;
+                }).then(() => {
                     sessionStorage.setItem('visitante_contado', 'true');
                 }).catch((err) => console.log("Erro ao atualizar visitas:", err));
-            } else {
-                docRef.get().then((doc) => {
-                    if (doc.exists) {
-                        document.getElementById('visitorCountDisplay').innerText = doc.data().total;
-                    }
-                });
             }
+
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    docRef.get().then((doc) => {
+                        if (doc.exists) {
+                            document.getElementById('visitorCountDisplay').innerText = doc.data().total;
+                        }
+                    }).catch((err) => console.log("Erro ao ler visitas:", err));
+                }
+            });
         }
 
         function solicitarSenhaAdmin() {
-            const senhaAdmin = "ranzinza11235813"; 
-            let tentativa = prompt("Digite a senha de Administrador (Host):");
-            
-            if (tentativa === senhaAdmin) {
-                const panel = document.getElementById('adminPanel');
+            const panel = document.getElementById('adminPanel');
+
+            if (auth.currentUser) {
                 panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
-                if(panel.style.display === 'block') {
-                    alert("Acesso autorizado! Painel de controle e contador global revelados.");
-                }
-            } else if (tentativa !== null) {
-                alert("Senha incorreta! Acesso negado.");
+                return;
             }
+
+            const emailAdmin = prompt("Digite o e-mail de Administrador (Host):");
+            if (!emailAdmin) return;
+
+            const senhaAdmin = prompt("Digite a senha de Administrador (Host):");
+            if (!senhaAdmin) return;
+
+            auth.signInWithEmailAndPassword(emailAdmin, senhaAdmin)
+                .then(() => {
+                    panel.style.display = 'block';
+                    return db.collection("estatisticas").doc("visitas").get();
+                })
+                .then((doc) => {
+                    if (doc && doc.exists) {
+                        document.getElementById('visitorCountDisplay').innerText = doc.data().total;
+                    }
+                    alert("Acesso autorizado! Painel de controle e contador revelados.");
+                })
+                .catch(() => {
+                    alert("E-mail ou senha incorretos! Acesso negado.");
+                });
         }
 
         function criarMarcacoesRelogio(faceId) {
