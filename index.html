@@ -26,18 +26,24 @@
 
     <style>
         :root {
-            /* PALETA NEON DA IMAGEM + AJUSTE #010509 */
-            --sample-solid-color: #010509;
-            --neon-teal: #010509;
-            --neon-blue: #010509;
-            --neon-silver: #010509;
-            --neon-green: #0585e6;
-            --neon-yellow: #fe0369;
-            --custom-sample-color: #0236a5;
+            /* PALETA DA IMAGEM */
+            --box-bg: #010509; /* Fundo dos quadros em preto absoluto */
+            --box-border: #010509; /* Bordas dos quadros em preto */
+            
+            /* Detalhes e textos vibrantes da paleta */
+            --neon-blue: #0236a5;
+            --neon-magenta: #fe0369;
+            --neon-cyan: #0585e6;
+            --neon-light-blue: #7cc4fa;
+            
             --text-main: #ffffff;
-            --text-muted: #010509;
+            --text-highlight: #0585e6;
+            --text-accent: #fe0369;
+            --text-sub: #7cc4fa;
+            
             --thick-border: 5px solid #010509;
         }
+
         body {
             font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #091221;
@@ -76,8 +82,8 @@
             border-radius: 14px;
             overflow: hidden;
             border: var(--thick-border);
-            background: #010509;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 10px rgba(124, 196, 250, 0.15);
+            background: var(--box-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
         }
         header img {
             width: 100%; height: 100%;
@@ -85,19 +91,19 @@
             position: absolute;
             top: 0; left: 0;
             z-index: 1;
-            filter: hue-rotate(190deg) brightness(0.35) saturate(150%);
+            filter: brightness(0.3) saturate(120%);
         }
         
         .header-content {
             position: relative;
             z-index: 2;
             text-align: center;
-            background: #010509;
+            background: rgba(1, 5, 9, 0.92);
             padding: 15px 30px;
             border-radius: 8px;
-            border: 2px solid #010509;
+            border: 2px solid var(--neon-cyan);
             backdrop-filter: blur(6px);
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
         }
         .header-content h1 {
             font-family: 'Orbitron', sans-serif;
@@ -111,7 +117,7 @@
             margin: 0;
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
             font-size: 0.9rem;
-            color: var(--neon-silver);
+            color: var(--neon-light-blue);
             letter-spacing: 1.5px;
         }
 
@@ -127,23 +133,15 @@
         }
 
         .solid-color-card {
-            background-color: #010509;
+            background-color: var(--box-bg);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: 5px solid #010509;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            border: var(--thick-border);
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
             box-sizing: border-box;
-        }
-
-        .solid-color-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background: #010509;
-            z-index: 3;
         }
 
         .spotify-embed-card {
@@ -170,9 +168,10 @@
         .donation-card h4 {
             font-family: 'Orbitron', sans-serif;
             margin: 0 0 10px 0;
-            color: #010509;
+            color: var(--neon-cyan);
             font-size: 1rem;
             letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(5, 133, 230, 0.4);
         }
         .donation-appeal {
             font-size: 0.92rem;
@@ -182,8 +181,8 @@
             text-align: left;
         }
         .pix-key-box {
-            background: #010509;
-            border: 2px solid #010509;
+            background: #000000;
+            border: 2px solid var(--neon-blue);
             border-radius: 8px;
             padding: 8px 10px;
             margin-bottom: 10px;
@@ -192,7 +191,7 @@
         .pix-key-label {
             display: block;
             font-size: 0.75rem;
-            color: #010509;
+            color: var(--neon-light-blue);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -200,23 +199,25 @@
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
             font-size: 1rem;
             font-weight: 700;
-            color: #010509;
+            color: var(--neon-cyan);
         }
         .pix-copy-btn {
             font-family: 'Rajdhani', sans-serif;
             width: 100%;
             padding: 9px 12px;
             border-radius: 8px;
-            border: 2px solid #010509;
-            background: #010509;
+            border: 2px solid var(--neon-cyan);
+            background: var(--neon-blue);
             color: #ffffff;
             font-weight: 700;
             font-size: 0.92rem;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, box-shadow 0.2s;
         }
         .pix-copy-btn:hover {
-            background: #fe0369;
+            background: var(--neon-magenta);
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 10px rgba(254, 3, 105, 0.6);
         }
         
         h3 { 
@@ -224,38 +225,35 @@
             margin-top: 0; 
             font-size: 1.05rem; 
             letter-spacing: 1px; 
+            color: var(--neon-cyan);
         }
         .side-panel, .center-panel { display: flex; flex-direction: column; gap: 20px; }
         .column-wrapper { display: flex; flex-direction: column; justify-content: space-between; }
         
         .player-box {
-            background: #010509;
+            background-color: var(--box-bg);
             text-align: center;
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: 5px solid #010509;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            border: var(--thick-border);
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
         }
-        .player-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background: #010509;
-        }
         .player-box h2 {
             font-family: 'Orbitron', sans-serif;
-            color: #010509;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(5, 133, 230, 0.5);
             margin-top: 0;
             font-size: 1.25rem;
         }
         #now-playing {
-            color: #010509;
+            color: var(--neon-light-blue);
             font-weight: 600;
             font-size: 1.05rem;
             margin-bottom: 12px;
+            text-shadow: 0 0 6px rgba(124, 196, 250, 0.4);
         }
         .equalizer {
             display: flex;
@@ -267,15 +265,15 @@
         }
         .bar {
             width: 6px;
-            background: #010509;
+            background: var(--neon-cyan);
             border-radius: 3px;
             animation: bounce 1.2s infinite ease-in-out alternate;
         }
-        .bar:nth-child(2) { animation-delay: 0.2s; background: #010509; }
-        .bar:nth-child(3) { animation-delay: 0.4s; background: #010509; }
-        .bar:nth-child(4) { animation-delay: 0.1s; background: var(--neon-yellow); }
-        .bar:nth-child(5) { animation-delay: 0.3s; background: #010509; }
-        .bar:nth-child(6) { animation-delay: 0.5s; background: #010509; }
+        .bar:nth-child(2) { animation-delay: 0.2s; background: var(--neon-light-blue); }
+        .bar:nth-child(3) { animation-delay: 0.4s; background: var(--neon-cyan); }
+        .bar:nth-child(4) { animation-delay: 0.1s; background: var(--neon-magenta); }
+        .bar:nth-child(5) { animation-delay: 0.3s; background: var(--neon-blue); }
+        .bar:nth-child(6) { animation-delay: 0.5s; background: var(--neon-cyan); }
 
         @keyframes bounce {
             0% { height: 8px; }
@@ -283,8 +281,8 @@
         }
 
         .volume-control-box {
-            background: #010509;
-            border: 2px solid #010509;
+            background: #000000;
+            border: 2px solid var(--neon-cyan);
             border-radius: 10px;
             padding: 10px 15px;
             margin: 15px auto;
@@ -297,7 +295,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 0.85rem;
-            color: #010509;
+            color: var(--neon-cyan);
             font-weight: bold;
         }
         .volume-slider {
@@ -307,27 +305,28 @@
             border-radius: 3px;
             background: #010509;
             outline: none;
-            border: 1px solid #010509;
+            border: 1px solid var(--neon-blue);
         }
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
             width: 14px; height: 14px;
             border-radius: 50%;
-            background: #010509;
+            background: var(--neon-cyan);
             cursor: pointer;
+            box-shadow: 0 0 8px var(--neon-cyan);
         }
 
         .racing-telemetry-panel {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            background: #010509;
-            border: 5px solid #010509;
+            background: #000000;
+            border: 2px solid var(--neon-blue);
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 0, 0, 0.8);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
             align-items: center;
         }
         .telemetry-item {
@@ -335,26 +334,25 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: #010509;
+            background: var(--box-bg);
             padding: 15px;
             border-radius: 12px;
-            border: 2px solid #010509;
+            border: 2px solid var(--neon-cyan);
         }
         .telemetry-label {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: #010509;
+            color: var(--neon-light-blue);
             margin-bottom: 12px;
             font-weight: bold;
         }
         
         .analog-clock {
             width: 140px; height: 140px;
-            background: #010509;
-            border: 6px solid #010509;
-            outline: 3px solid #010509;
+            background: radial-gradient(circle, #010509 0%, #000000 85%);
+            border: 4px solid var(--neon-blue);
             border-radius: 50%;
             position: relative;
             display: flex;
@@ -371,51 +369,46 @@
         }
         .tick.major {
             width: 3.5px; height: 10px;
-            background: #ffffff;
-            box-shadow: 0 0 6px rgba(124, 196, 250, 0.6);
+            background: var(--neon-cyan);
+            box-shadow: 0 0 6px var(--neon-cyan);
         }
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; border-radius: 4px; }
-        .hour-hand { width: 4.5px; height: 30px; background: var(--neon-yellow); box-shadow: 0 0 8px rgba(254, 3, 105, 0.8); transform: translateX(-50%) rotate(0deg); }
-        .minute-hand { width: 3.5px; height: 44px; background: #010509; transform: translateX(-50%) rotate(0deg); }
-        .second-hand { width: 1.5px; height: 50px; background: #010509; transform: translateX(-50%) rotate(0deg); }
+        .hour-hand { width: 4.5px; height: 30px; background: var(--neon-magenta); box-shadow: 0 0 8px var(--neon-magenta); transform: translateX(-50%) rotate(0deg); }
+        .minute-hand { width: 3.5px; height: 44px; background: var(--neon-light-blue); box-shadow: 0 0 8px var(--neon-light-blue); transform: translateX(-50%) rotate(0deg); }
+        .second-hand { width: 1.5px; height: 50px; background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); transform: translateX(-50%) rotate(0deg); }
         .clock-center {
             position: absolute; top: 50%; left: 50%;
             width: 9px; height: 9px;
-            background: #010509;
+            background: var(--neon-cyan);
             border-radius: 50%;
             transform: translate(-50%, -50%);
+            box-shadow: 0 0 8px var(--neon-cyan);
         }
-        .digital-subtext { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; font-size: 0.9rem; color: #010509; margin-top: 12px; }
+        .digital-subtext { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; font-size: 0.9rem; color: var(--neon-cyan); margin-top: 12px; }
         audio { display: none; }
         
         .chat-box {
             display: flex;
             flex-direction: column;
-            background-color: #010509;
+            background-color: var(--box-bg);
             backdrop-filter: blur(8px);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: 5px solid #010509;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            border: var(--thick-border);
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
         }
-        .chat-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background: #010509;
-        }
         .chat-messages {
             flex: 1;
-            background: #010509;
+            background: #000000;
             border-radius: 8px;
             padding: 10px;
             overflow-y: auto;
             margin-bottom: 10px;
             font-size: 0.92rem;
-            border: 2px solid #010509;
+            border: 2px solid var(--neon-blue);
             text-align: left;
             height: 180px;
         }
@@ -427,21 +420,22 @@
             border: none; 
             font-size: 0.95rem; 
         }
-        input { flex: 1; background: #010509; color: white; border: 2px solid #010509; }
-        input:focus { outline: none; border-color: #010509; }
+        input { flex: 1; background: #000000; color: white; border: 2px solid var(--neon-cyan); }
+        input:focus { outline: none; border-color: var(--neon-light-blue); box-shadow: 0 0 8px var(--neon-light-blue); }
         
         button.chat-btn {
-            background: #010509;
+            background: var(--neon-blue);
             color: #ffffff;
             cursor: pointer;
             font-weight: bold;
-            border: 2px solid #010509;
+            border: 2px solid var(--neon-cyan);
+            transition: background 0.2s;
         }
-        button.chat-btn:hover { background: #fe0369; }
+        button.chat-btn:hover { background: var(--neon-magenta); border-color: var(--neon-magenta); }
         
         .admin-panel {
-            background: #010509;
-            border: 2px solid #010509;
+            background: #000000;
+            border: 2px solid var(--neon-cyan);
             border-radius: 8px;
             padding: 12px;
             margin-top: 10px;
@@ -450,7 +444,7 @@
         .admin-toggle {
             background: transparent;
             border: none;
-            color: #010509;
+            color: var(--neon-light-blue);
             font-size: 0.8rem;
             cursor: pointer;
             margin-top: 5px;
@@ -458,22 +452,22 @@
             display: block;
             width: 100%;
         }
-        .admin-toggle:hover { color: #010509; }
+        .admin-toggle:hover { color: var(--neon-cyan); }
 
         .admin-visitor-counter {
-            background: #010509;
-            border: 1px dashed #010509;
+            background: rgba(5, 133, 230, 0.1);
+            border: 1px dashed var(--neon-cyan);
             padding: 8px 12px;
             border-radius: 6px;
             margin-bottom: 10px;
             font-size: 0.85rem;
-            color: #010509;
+            color: var(--neon-light-blue);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .visitor-number {
-            color: #010509;
+            color: var(--neon-cyan);
             font-weight: bold;
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
             font-size: 1rem;
@@ -481,139 +475,79 @@
 
         .external-platforms { margin-top: 15px; display: flex; justify-content: center; gap: 12px; }
         .platform-btn {
-            background: #010509; color: white; padding: 8px 14px;
+            background: var(--neon-blue); color: white; padding: 8px 14px;
             border-radius: 6px; text-decoration: none; font-size: 0.88rem;
-            font-weight: bold; border: 2px solid #010509;
+            font-weight: bold; border: 2px solid var(--neon-cyan);
             display: inline-flex; align-items: center; gap: 6px;
+            transition: background 0.2s;
         }
-        .platform-btn.soundcloud:hover { background: #fe0369; }
-        .platform-btn.spotify:hover { background: #fe0369; }
+        .platform-btn.soundcloud:hover { background: var(--neon-magenta); border-color: var(--neon-magenta); }
+        .platform-btn.spotify:hover { background: var(--neon-cyan); border-color: var(--neon-cyan); }
         
         .radio-banner {
             width: 100%; height: 200px;
             border-radius: 14px; overflow: hidden;
-            border: 5px solid #010509; position: relative;
-            background: #010509; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            border: var(--thick-border); position: relative;
+            background: var(--box-bg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
         }
-        .radio-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) brightness(0.7) saturate(130%); }
+        .radio-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) saturate(120%); }
 
         .side-art-banner {
             width: 100%; height: 440px;
             border-radius: 14px; overflow: hidden;
-            border: 5px solid #010509; position: relative;
-            background: #010509; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+            border: var(--thick-border); position: relative;
+            background: var(--box-bg); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
             margin-bottom: 20px;
         }
-        .side-art-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) saturate(150%) brightness(0.85); }
+        .side-art-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(120%); }
 
-        .side-profile-card h4 { 
-            font-family: 'Orbitron', sans-serif;
-            margin: 0 0 10px 0; 
-            color: #010509; 
-            font-size: 1rem; 
-            letter-spacing: 1px; 
-        }
         .side-profile-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             width: 100%; padding: 10px; border-radius: 8px; text-decoration: none;
             font-weight: bold; font-size: 0.9rem; color: #ffffff; box-sizing: border-box;
-            border: 2px solid #010509; margin-top: 15px; background: #010509;
+            border: 2px solid var(--neon-cyan); margin-top: 15px; background: var(--neon-blue);
+            transition: background 0.2s;
         }
-        .side-profile-btn:hover { opacity: 0.9; }
-        .info-box { font-size: 0.88rem; color: #010509; line-height: 1.4; }
+        .side-profile-btn:hover { background: var(--neon-magenta); border-color: var(--neon-magenta); }
 
         .share-modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(9, 18, 33, 0.88); backdrop-filter: blur(5px);
+            background: rgba(1, 5, 9, 0.92); backdrop-filter: blur(5px);
             display: none; align-items: center; justify-content: center; z-index: 999;
         }
         .share-modal-card {
-            background: #010509; border: 5px solid #010509; border-radius: 14px;
+            background: var(--box-bg); border: var(--thick-border); border-radius: 14px;
             padding: 25px; width: 90%; max-width: 400px; text-align: center;
             box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
         }
-        .share-modal-card h3 { color: #010509; margin-top: 0; margin-bottom: 8px; }
+        .share-modal-card h3 { color: var(--neon-cyan); margin-top: 0; margin-bottom: 8px; }
         .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; }
         .share-option-btn {
             font-family: 'Rajdhani', sans-serif;
-            background: #010509; color: white; border: 2px solid #010509; padding: 10px;
+            background: #000000; color: white; border: 2px solid var(--neon-blue); padding: 10px;
             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; width: 100%; box-sizing: border-box;
+            transition: border-color 0.2s;
         }
-        .share-option-btn:hover { background: rgba(5, 133, 230, 0.18); }
-        .share-close-btn { background: #010509; color: #ffffff; border: 2px solid #010509; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
+        .share-option-btn:hover { border-color: var(--neon-cyan); background: rgba(5, 133, 230, 0.15); }
+        .share-close-btn { background: var(--neon-magenta); color: #ffffff; border: 2px solid var(--neon-magenta); padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
 
-
-        /* --------------------------------------------------------------------------
-           ADAPTAÇÃO MOBILE INTELIGENTE (9:16 VERTICAL E 16:9 HORIZONTAL)
-           -------------------------------------------------------------------------- */
         @media (max-width: 767px) and (orientation: portrait) {
-            body {
-                padding: 0;
-                justify-content: flex-start;
-            }
-
-            .main-layout {
-                display: flex;
-                flex-direction: column;
-                width: 100vw;
-                max-width: 100%;
-                padding: 8px;
-                box-sizing: border-box;
-                gap: 10px;
-            }
-
-            header {
-                height: 110px;
-                margin-bottom: 5px;
-            }
-
-            .header-content h1 {
-                font-size: 1.25rem;
-            }
-
-            .column-wrapper {
-                width: 100%;
-            }
-
-            /* Reduz proporcionalmente a arte dos relógios em formato retrato no celular para evitar corte */
-            .analog-clock {
-                width: 110px;
-                height: 110px;
-                transform: scale(0.85);
-            }
-
-            .racing-telemetry-panel {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-                padding: 10px;
-            }
-
-            .telemetry-item {
-                padding: 8px;
-            }
-
-            /* Oculta elementos secundários no modo mobile retrato estreito para focar na experiência da rádio */
-            .side-panel > .donation-card, 
-            .side-art-banner, 
-            .radio-banner {
-                display: none;
-            }
+            body { padding: 0; justify-content: flex-start; }
+            .main-layout { display: flex; flex-direction: column; width: 100vw; max-width: 100%; padding: 8px; box-sizing: border-box; gap: 10px; }
+            header { height: 110px; margin-bottom: 5px; }
+            .header-content h1 { font-size: 1.25rem; }
+            .column-wrapper { width: 100%; }
+            .analog-clock { width: 110px; height: 110px; transform: scale(0.85); }
+            .racing-telemetry-panel { grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+            .telemetry-item { padding: 8px; }
+            .side-panel > .donation-card, .side-art-banner, .radio-banner { display: none; }
         }
 
-        /* QUANDO O CELULAR ESTIVER NA HORIZONTAIS (LANDSCAPE / 16:9) */
         @media (max-width: 900px) and (orientation: landscape) {
-            body {
-                padding: 10px;
-            }
-            .main-layout {
-                max-width: 100%;
-                grid-template-columns: 1fr 1fr;
-            }
-            .analog-clock {
-                width: 120px;
-                height: 120px;
-            }
+            body { padding: 10px; }
+            .main-layout { max-width: 100%; grid-template-columns: 1fr 1fr; }
+            .analog-clock { width: 120px; height: 120px; }
         }
     </style>
 </head>
@@ -623,16 +557,16 @@
     <div class="share-modal-overlay" id="shareModal">
         <div class="share-modal-card">
             <h3>🌐 Partilhar Rádio Ranzinza</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Escolha a rede social:</p>
+            <p style="font-size: 0.85rem; color: var(--neon-light-blue); margin-bottom: 12px;">Escolha a rede social:</p>
             <div class="share-grid">
-                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #010509;">🟢 WhatsApp</a>
-                <a href="#" id="shareFacebook" target="_blank" class="share-option-btn" style="color: #fe0369;">🔵 Facebook</a>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">📸 Instagram</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">🎵 TikTok</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">⚡ Kwai</button>
+                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #25d366;">🟢 WhatsApp</a>
+                <a href="#" id="shareFacebook" target="_blank" class="share-option-btn" style="color: #1877f2;">🔵 Facebook</a>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: var(--neon-magenta);">📸 Instagram</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: var(--neon-cyan);">🎵 TikTok</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: var(--neon-light-blue);">⚡ Kwai</button>
                 <a href="#" id="shareThreads" target="_blank" class="share-option-btn" style="color: #ffffff;">🧵 Threads</a>
             </div>
-            <button class="share-option-btn" onclick="copiarLinkRadio()" style="color: var(--neon-silver); margin-bottom: 10px; justify-content: center;">📋 Copiar Link Direto</button>
+            <button class="share-option-btn" onclick="copiarLinkRadio()" style="color: var(--neon-cyan); margin-bottom: 10px; justify-content: center;">📋 Copiar Link Direto</button>
             <button class="share-close-btn" onclick="fecharModalPartilha()">Fechar</button>
         </div>
     </div>
@@ -651,7 +585,7 @@
         <!-- COLUNA ESQUERDA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <!-- 1º QUADRO DE CIMA PARA BAIXO (ESQUERDA) - SPOTIFY EMBED 1 -->
+                <!-- SPOTIFY EMBED 1 -->
                 <div class="solid-color-card spotify-embed-card">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0hXLbaCqIXoNVheEmioD0t?utm_source=generator&si=25b8d5905eac4ea1" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -719,15 +653,15 @@
                     <div id="playTriggerBox" style="margin-bottom: 15px;">
                         <button onclick="ligarSomOuvinte()" style="
                             font-family: 'Orbitron', sans-serif;
-                            background: #010509;
-                            color: #ffffff;
+                            background: var(--neon-cyan);
+                            color: #010509;
                             border: none;
                             padding: 12px 24px;
                             border-radius: 8px;
                             font-weight: bold;
-                            font-size: 0.9rem;
+                            font-size: 0.95rem;
                             cursor: pointer;
-                            box-shadow: 0 0 15px rgba(5, 133, 230, 0.5);
+                            box-shadow: 0 0 15px rgba(5, 133, 230, 0.6);
                             transition: 0.2s;
                         ">
                             ▶ LIGAR O SOM DA TRANSMISSÃO
@@ -742,7 +676,7 @@
                     <div class="volume-control-box">
                         <div class="volume-header">
                             <span>🔊 Volume do Ouvinte</span>
-                            <span id="volumePercent">80%</span>
+                            <span id="volumePercent" style="color: var(--neon-cyan);">80%</span>
                         </div>
                         <input type="range" min="0" max="100" value="80" class="volume-slider" id="volumeSlider" oninput="mudarVolumeOuvinte(this.value)">
                     </div>
@@ -758,8 +692,8 @@
                     <div style="margin-top: 15px; text-align: center;">
                         <button onclick="abrirModalPartilha()" style="
                             font-family: 'Rajdhani', sans-serif;
-                            background: #010509; color: #ffffff;
-                            border: 2px solid #010509; padding: 10px 18px;
+                            background: var(--neon-blue); color: #ffffff;
+                            border: 2px solid var(--neon-cyan); padding: 10px 18px;
                             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
                             display: inline-flex; align-items: center; gap: 8px;
                         ">
@@ -769,9 +703,9 @@
                 </div>
 
                 <div class="chat-box">
-                    <h3 style="color: #010509;">💬 Chat & Mural ao Vivo</h3>
+                    <h3>💬 Chat & Mural ao Vivo</h3>
                     <div class="chat-messages" id="chatMessages">
-                        <p style="color: #010509;"><strong>Sistema:</strong> Conectado ao estúdio virtual da Rádio Ranzinza!</p>
+                        <p style="color: var(--neon-cyan);"><strong>Sistema:</strong> Conectado ao estúdio virtual da Rádio Ranzinza!</p>
                     </div>
                     
                     <div class="chat-input-area" id="listenerInputArea">
@@ -790,7 +724,7 @@
                             <span class="visitor-number" id="visitorCountDisplay">...</span>
                         </div>
 
-                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: #010509; font-weight: bold;">⚡ Painel de Controle // Rádio Ranzinza (Host)</p>
+                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--neon-cyan); font-weight: bold;">⚡ Painel de Controle // Rádio Ranzinza (Host)</p>
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="adminInput" placeholder="Transmitir recado oficial como Host...">
                             <button class="chat-btn" onclick="enviarMensagemAdmin()">Transmitir Recado</button>
@@ -807,7 +741,7 @@
         <!-- COLUNA DIREITA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <!-- 1º QUADRO DE CIMA PARA BAIXO (DIREITA) - SPOTIFY EMBED 2 -->
+                <!-- SPOTIFY EMBED 2 -->
                 <div class="solid-color-card spotify-embed-card">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2mNEyo2OFa3hRNhNdXlDRa?utm_source=generator&si=42164c6c57fc42fb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -1011,7 +945,7 @@
         }
 
         function tocarFaixaAtual() {
-            if (!somLiberadoOuvinte) return; // Só toca se o ouvinte tiver ativado o som
+            if (!somLiberadoOuvinte) return;
 
             if (indiceFilaAtual >= filaMestre.length) {
                 indiceFilaAtual = 0;
@@ -1028,12 +962,12 @@
             const nextAudio = playerAtivo === 1 ? audio2 : audio1;
 
             if (item.type === 'jingle') {
-                nowPlayingText.innerHTML = `No ar agora: <strong style="color: #010509;">${item.title}</strong>`;
+                nowPlayingText.innerHTML = `No ar agora: <strong style="color: var(--neon-magenta);">${item.title}</strong>`;
                 audio1.pause();
                 audio2.pause();
                 falarJingleNarrador();
             } else {
-                nowPlayingText.innerHTML = `No ar agora: <strong>${item.title}</strong>`;
+                nowPlayingText.innerHTML = `No ar agora: <strong style="color: var(--neon-cyan);">${item.title}</strong>`;
                 nextAudio.src = item.url;
                 nextAudio.load();
 
@@ -1260,7 +1194,7 @@
             const messages = document.getElementById('chatMessages');
             if(input && input.value.trim() !== '' && messages) {
                 const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: #010509;">Ouvinte:</strong> ${input.value}`;
+                p.innerHTML = `<strong style="color: var(--neon-cyan);">Ouvinte:</strong> ${input.value}`;
                 messages.appendChild(p);
                 input.value = '';
                 messages.scrollTop = messages.scrollHeight;
@@ -1272,7 +1206,7 @@
             const messages = document.getElementById('chatMessages');
             if(input && input.value.trim() !== '' && messages) {
                 const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: #010509;">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
+                p.innerHTML = `<strong style="color: var(--neon-magenta); text-shadow: 0 0 8px rgba(254, 3, 105, 0.5);">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
                 messages.appendChild(p);
                 input.value = '';
                 messages.scrollTop = messages.scrollHeight;
