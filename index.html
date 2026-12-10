@@ -26,17 +26,17 @@
 
     <style>
         :root {
-            /* PALETA NEON DA IMAGEM */
-            --sample-solid-color: #091221;
-            --neon-teal: #0585e6;
-            --neon-blue: #0236a5;
-            --neon-silver: #7cc4fa;
+            /* PALETA NEON DA IMAGEM + AJUSTE #010509 */
+            --sample-solid-color: #010509;
+            --neon-teal: #010509;
+            --neon-blue: #010509;
+            --neon-silver: #010509;
             --neon-green: #0585e6;
             --neon-yellow: #fe0369;
             --custom-sample-color: #0236a5;
             --text-main: #ffffff;
-            --text-muted: #7cc4fa;
-            --thick-border: 5px solid #0236a5;
+            --text-muted: #010509;
+            --thick-border: 5px solid #010509;
         }
         body {
             font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -76,7 +76,7 @@
             border-radius: 14px;
             overflow: hidden;
             border: var(--thick-border);
-            background: #091221;
+            background: #010509;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 10px rgba(124, 196, 250, 0.15);
         }
         header img {
@@ -92,10 +92,10 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            background: rgba(9, 18, 33, 0.88);
+            background: #010509;
             padding: 15px 30px;
             border-radius: 8px;
-            border: 2px solid #0585e6;
+            border: 2px solid #010509;
             backdrop-filter: blur(6px);
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
         }
@@ -127,11 +127,11 @@
         }
 
         .solid-color-card {
-            background-color: var(--sample-solid-color);
+            background-color: #010509;
             border-radius: 14px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: var(--thick-border);
+            border: 5px solid #010509;
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
@@ -142,7 +142,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0585e6;
+            background: #010509;
             z-index: 3;
         }
 
@@ -170,7 +170,7 @@
         .donation-card h4 {
             font-family: 'Orbitron', sans-serif;
             margin: 0 0 10px 0;
-            color: var(--neon-teal);
+            color: #010509;
             font-size: 1rem;
             letter-spacing: 1px;
         }
@@ -182,8 +182,8 @@
             text-align: left;
         }
         .pix-key-box {
-            background: #091221;
-            border: 2px solid #0585e6;
+            background: #010509;
+            border: 2px solid #010509;
             border-radius: 8px;
             padding: 8px 10px;
             margin-bottom: 10px;
@@ -192,7 +192,7 @@
         .pix-key-label {
             display: block;
             font-size: 0.75rem;
-            color: var(--text-muted);
+            color: #010509;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -200,15 +200,15 @@
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
             font-size: 1rem;
             font-weight: 700;
-            color: var(--neon-teal);
+            color: #010509;
         }
         .pix-copy-btn {
             font-family: 'Rajdhani', sans-serif;
             width: 100%;
             padding: 9px 12px;
             border-radius: 8px;
-            border: 2px solid #0585e6;
-            background: #0236a5;
+            border: 2px solid #010509;
+            background: #010509;
             color: #ffffff;
             font-weight: 700;
             font-size: 0.92rem;
@@ -229,12 +229,12 @@
         .column-wrapper { display: flex; flex-direction: column; justify-content: space-between; }
         
         .player-box {
-            background: radial-gradient(circle at center, rgba(2, 54, 165, 0.95) 0%, rgba(9, 18, 33, 0.98) 100%);
+            background: #010509;
             text-align: center;
             border-radius: 14px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: var(--thick-border);
+            border: 5px solid #010509;
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
@@ -243,21 +243,19 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0585e6;
+            background: #010509;
         }
         .player-box h2 {
             font-family: 'Orbitron', sans-serif;
-            color: var(--neon-teal);
-            text-shadow: 0 0 10px rgba(5, 133, 230, 0.5);
+            color: #010509;
             margin-top: 0;
             font-size: 1.25rem;
         }
         #now-playing {
-            color: var(--neon-silver);
+            color: #010509;
             font-weight: 600;
             font-size: 1.05rem;
             margin-bottom: 12px;
-            text-shadow: 0 0 6px rgba(5, 133, 230, 0.5);
         }
         .equalizer {
             display: flex;
@@ -269,15 +267,15 @@
         }
         .bar {
             width: 6px;
-            background: var(--neon-teal);
+            background: #010509;
             border-radius: 3px;
             animation: bounce 1.2s infinite ease-in-out alternate;
         }
-        .bar:nth-child(2) { animation-delay: 0.2s; background: var(--neon-silver); }
-        .bar:nth-child(3) { animation-delay: 0.4s; background: #0585e6; }
+        .bar:nth-child(2) { animation-delay: 0.2s; background: #010509; }
+        .bar:nth-child(3) { animation-delay: 0.4s; background: #010509; }
         .bar:nth-child(4) { animation-delay: 0.1s; background: var(--neon-yellow); }
-        .bar:nth-child(5) { animation-delay: 0.3s; background: var(--neon-teal); }
-        .bar:nth-child(6) { animation-delay: 0.5s; background: #0236a5; }
+        .bar:nth-child(5) { animation-delay: 0.3s; background: #010509; }
+        .bar:nth-child(6) { animation-delay: 0.5s; background: #010509; }
 
         @keyframes bounce {
             0% { height: 8px; }
@@ -285,8 +283,8 @@
         }
 
         .volume-control-box {
-            background: rgba(9, 18, 33, 0.85);
-            border: 2px solid #0585e6;
+            background: #010509;
+            border: 2px solid #010509;
             border-radius: 10px;
             padding: 10px 15px;
             margin: 15px auto;
@@ -299,7 +297,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 0.85rem;
-            color: var(--neon-teal);
+            color: #010509;
             font-weight: bold;
         }
         .volume-slider {
@@ -307,26 +305,25 @@
             width: 100%;
             height: 6px;
             border-radius: 3px;
-            background: #091221;
+            background: #010509;
             outline: none;
-            border: 1px solid #0585e6;
+            border: 1px solid #010509;
         }
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
             width: 14px; height: 14px;
             border-radius: 50%;
-            background: var(--neon-teal);
+            background: #010509;
             cursor: pointer;
-            box-shadow: 0 0 8px var(--neon-teal);
         }
 
         .racing-telemetry-panel {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            background: #0236a5;
-            border: var(--thick-border);
+            background: #010509;
+            border: 5px solid #010509;
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
@@ -338,26 +335,26 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: rgba(9, 18, 33, 0.92);
+            background: #010509;
             padding: 15px;
             border-radius: 12px;
-            border: 2px solid #0585e6;
+            border: 2px solid #010509;
         }
         .telemetry-label {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: var(--neon-silver);
+            color: #010509;
             margin-bottom: 12px;
             font-weight: bold;
         }
         
         .analog-clock {
             width: 140px; height: 140px;
-            background: radial-gradient(circle, #0236a5 0%, #091221 85%);
-            border: 6px solid #0236a5;
-            outline: 3px solid #0585e6;
+            background: #010509;
+            border: 6px solid #010509;
+            outline: 3px solid #010509;
             border-radius: 50%;
             position: relative;
             display: flex;
@@ -379,28 +376,27 @@
         }
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; border-radius: 4px; }
         .hour-hand { width: 4.5px; height: 30px; background: var(--neon-yellow); box-shadow: 0 0 8px rgba(254, 3, 105, 0.8); transform: translateX(-50%) rotate(0deg); }
-        .minute-hand { width: 3.5px; height: 44px; background: var(--neon-silver); box-shadow: 0 0 8px rgba(124, 196, 250, 0.8); transform: translateX(-50%) rotate(0deg); }
-        .second-hand { width: 1.5px; height: 50px; background: var(--neon-teal); box-shadow: 0 0 8px var(--neon-teal); transform: translateX(-50%) rotate(0deg); }
+        .minute-hand { width: 3.5px; height: 44px; background: #010509; transform: translateX(-50%) rotate(0deg); }
+        .second-hand { width: 1.5px; height: 50px; background: #010509; transform: translateX(-50%) rotate(0deg); }
         .clock-center {
             position: absolute; top: 50%; left: 50%;
             width: 9px; height: 9px;
-            background: var(--neon-teal);
+            background: #010509;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 8px var(--neon-teal);
         }
-        .digital-subtext { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; font-size: 0.9rem; color: var(--neon-teal); margin-top: 12px; }
+        .digital-subtext { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; font-size: 0.9rem; color: #010509; margin-top: 12px; }
         audio { display: none; }
         
         .chat-box {
             display: flex;
             flex-direction: column;
-            background-color: var(--sample-solid-color);
+            background-color: #010509;
             backdrop-filter: blur(8px);
             border-radius: 14px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(124, 196, 250, 0.12);
-            border: var(--thick-border);
+            border: 5px solid #010509;
             position: relative;
             overflow: hidden;
             margin-bottom: 20px;
@@ -409,17 +405,17 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 4px;
-            background: #0585e6;
+            background: #010509;
         }
         .chat-messages {
             flex: 1;
-            background: rgba(9, 18, 33, 0.9);
+            background: #010509;
             border-radius: 8px;
             padding: 10px;
             overflow-y: auto;
             margin-bottom: 10px;
             font-size: 0.92rem;
-            border: 2px solid #0236a5;
+            border: 2px solid #010509;
             text-align: left;
             height: 180px;
         }
@@ -431,21 +427,21 @@
             border: none; 
             font-size: 0.95rem; 
         }
-        input { flex: 1; background: #091221; color: white; border: 2px solid #0585e6; }
-        input:focus { outline: none; border-color: var(--neon-teal); box-shadow: 0 0 8px rgba(5, 133, 230, 0.5); }
+        input { flex: 1; background: #010509; color: white; border: 2px solid #010509; }
+        input:focus { outline: none; border-color: #010509; }
         
         button.chat-btn {
-            background: #0236a5;
+            background: #010509;
             color: #ffffff;
             cursor: pointer;
             font-weight: bold;
-            border: 2px solid #0585e6;
+            border: 2px solid #010509;
         }
         button.chat-btn:hover { background: #fe0369; }
         
         .admin-panel {
-            background: #091221;
-            border: 2px solid var(--neon-teal);
+            background: #010509;
+            border: 2px solid #010509;
             border-radius: 8px;
             padding: 12px;
             margin-top: 10px;
@@ -454,7 +450,7 @@
         .admin-toggle {
             background: transparent;
             border: none;
-            color: var(--text-muted);
+            color: #010509;
             font-size: 0.8rem;
             cursor: pointer;
             margin-top: 5px;
@@ -462,22 +458,22 @@
             display: block;
             width: 100%;
         }
-        .admin-toggle:hover { color: var(--neon-teal); }
+        .admin-toggle:hover { color: #010509; }
 
         .admin-visitor-counter {
-            background: rgba(5, 133, 230, 0.1);
-            border: 1px dashed var(--neon-teal);
+            background: #010509;
+            border: 1px dashed #010509;
             padding: 8px 12px;
             border-radius: 6px;
             margin-bottom: 10px;
             font-size: 0.85rem;
-            color: var(--neon-silver);
+            color: #010509;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .visitor-number {
-            color: var(--neon-teal);
+            color: #010509;
             font-weight: bold;
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
             font-size: 1rem;
@@ -485,27 +481,27 @@
 
         .external-platforms { margin-top: 15px; display: flex; justify-content: center; gap: 12px; }
         .platform-btn {
-            background: #091221; color: white; padding: 8px 14px;
+            background: #010509; color: white; padding: 8px 14px;
             border-radius: 6px; text-decoration: none; font-size: 0.88rem;
-            font-weight: bold; border: 2px solid #0585e6;
+            font-weight: bold; border: 2px solid #010509;
             display: inline-flex; align-items: center; gap: 6px;
         }
         .platform-btn.soundcloud:hover { background: #fe0369; }
-        .platform-btn.spotify:hover { background: #0585e6; }
+        .platform-btn.spotify:hover { background: #fe0369; }
         
         .radio-banner {
             width: 100%; height: 200px;
             border-radius: 14px; overflow: hidden;
-            border: var(--thick-border); position: relative;
-            background: #091221; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+            border: 5px solid #010509; position: relative;
+            background: #010509; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
         }
         .radio-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) brightness(0.7) saturate(130%); }
 
         .side-art-banner {
             width: 100%; height: 440px;
             border-radius: 14px; overflow: hidden;
-            border: var(--thick-border); position: relative;
-            background: #091221; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+            border: 5px solid #010509; position: relative;
+            background: #010509; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
             margin-bottom: 20px;
         }
         .side-art-banner img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(190deg) saturate(150%) brightness(0.85); }
@@ -513,7 +509,7 @@
         .side-profile-card h4 { 
             font-family: 'Orbitron', sans-serif;
             margin: 0 0 10px 0; 
-            color: var(--neon-teal); 
+            color: #010509; 
             font-size: 1rem; 
             letter-spacing: 1px; 
         }
@@ -521,10 +517,10 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             width: 100%; padding: 10px; border-radius: 8px; text-decoration: none;
             font-weight: bold; font-size: 0.9rem; color: #ffffff; box-sizing: border-box;
-            border: 2px solid #0585e6; margin-top: 15px; background: #0236a5;
+            border: 2px solid #010509; margin-top: 15px; background: #010509;
         }
         .side-profile-btn:hover { opacity: 0.9; }
-        .info-box { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+        .info-box { font-size: 0.88rem; color: #010509; line-height: 1.4; }
 
         .share-modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -532,20 +528,20 @@
             display: none; align-items: center; justify-content: center; z-index: 999;
         }
         .share-modal-card {
-            background: rgba(9, 18, 33, 0.96); border: var(--thick-border); border-radius: 14px;
+            background: #010509; border: 5px solid #010509; border-radius: 14px;
             padding: 25px; width: 90%; max-width: 400px; text-align: center;
             box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
         }
-        .share-modal-card h3 { color: var(--neon-teal); margin-top: 0; margin-bottom: 8px; }
+        .share-modal-card h3 { color: #010509; margin-top: 0; margin-bottom: 8px; }
         .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; }
         .share-option-btn {
             font-family: 'Rajdhani', sans-serif;
-            background: #091221; color: white; border: 2px solid #0585e6; padding: 10px;
+            background: #010509; color: white; border: 2px solid #010509; padding: 10px;
             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; width: 100%; box-sizing: border-box;
         }
         .share-option-btn:hover { background: rgba(5, 133, 230, 0.18); }
-        .share-close-btn { background: var(--neon-teal); color: #091221; border: 2px solid #0585e6; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
+        .share-close-btn { background: #010509; color: #ffffff; border: 2px solid #010509; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
 
 
         /* --------------------------------------------------------------------------
@@ -629,11 +625,11 @@
             <h3>🌐 Partilhar Rádio Ranzinza</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Escolha a rede social:</p>
             <div class="share-grid">
-                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #7cc4fa;">🟢 WhatsApp</a>
+                <a href="#" id="shareWhatsapp" target="_blank" class="share-option-btn" style="color: #010509;">🟢 WhatsApp</a>
                 <a href="#" id="shareFacebook" target="_blank" class="share-option-btn" style="color: #fe0369;">🔵 Facebook</a>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #0585e6;">📸 Instagram</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #7cc4fa;">🎵 TikTok</button>
-                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #0585e6;">⚡ Kwai</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">📸 Instagram</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">🎵 TikTok</button>
+                <button onclick="partilharNativoRedes()" class="share-option-btn" style="color: #010509;">⚡ Kwai</button>
                 <a href="#" id="shareThreads" target="_blank" class="share-option-btn" style="color: #ffffff;">🧵 Threads</a>
             </div>
             <button class="share-option-btn" onclick="copiarLinkRadio()" style="color: var(--neon-silver); margin-bottom: 10px; justify-content: center;">📋 Copiar Link Direto</button>
@@ -723,8 +719,8 @@
                     <div id="playTriggerBox" style="margin-bottom: 15px;">
                         <button onclick="ligarSomOuvinte()" style="
                             font-family: 'Orbitron', sans-serif;
-                            background: var(--neon-teal);
-                            color: #091221;
+                            background: #010509;
+                            color: #ffffff;
                             border: none;
                             padding: 12px 24px;
                             border-radius: 8px;
@@ -762,8 +758,8 @@
                     <div style="margin-top: 15px; text-align: center;">
                         <button onclick="abrirModalPartilha()" style="
                             font-family: 'Rajdhani', sans-serif;
-                            background: #0236a5; color: #ffffff;
-                            border: 2px solid #0585e6; padding: 10px 18px;
+                            background: #010509; color: #ffffff;
+                            border: 2px solid #010509; padding: 10px 18px;
                             border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;
                             display: inline-flex; align-items: center; gap: 8px;
                         ">
@@ -773,9 +769,9 @@
                 </div>
 
                 <div class="chat-box">
-                    <h3 style="color: var(--neon-teal);">💬 Chat & Mural ao Vivo</h3>
+                    <h3 style="color: #010509;">💬 Chat & Mural ao Vivo</h3>
                     <div class="chat-messages" id="chatMessages">
-                        <p style="color: var(--neon-teal);"><strong>Sistema:</strong> Conectado ao estúdio virtual da Rádio Ranzinza!</p>
+                        <p style="color: #010509;"><strong>Sistema:</strong> Conectado ao estúdio virtual da Rádio Ranzinza!</p>
                     </div>
                     
                     <div class="chat-input-area" id="listenerInputArea">
@@ -794,7 +790,7 @@
                             <span class="visitor-number" id="visitorCountDisplay">...</span>
                         </div>
 
-                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--neon-teal); font-weight: bold;">⚡ Painel de Controle // Rádio Ranzinza (Host)</p>
+                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: #010509; font-weight: bold;">⚡ Painel de Controle // Rádio Ranzinza (Host)</p>
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="adminInput" placeholder="Transmitir recado oficial como Host...">
                             <button class="chat-btn" onclick="enviarMensagemAdmin()">Transmitir Recado</button>
@@ -1032,7 +1028,7 @@
             const nextAudio = playerAtivo === 1 ? audio2 : audio1;
 
             if (item.type === 'jingle') {
-                nowPlayingText.innerHTML = `No ar agora: <strong style="color: var(--neon-teal);">${item.title}</strong>`;
+                nowPlayingText.innerHTML = `No ar agora: <strong style="color: #010509;">${item.title}</strong>`;
                 audio1.pause();
                 audio2.pause();
                 falarJingleNarrador();
@@ -1264,7 +1260,7 @@
             const messages = document.getElementById('chatMessages');
             if(input && input.value.trim() !== '' && messages) {
                 const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: var(--neon-teal);">Ouvinte:</strong> ${input.value}`;
+                p.innerHTML = `<strong style="color: #010509;">Ouvinte:</strong> ${input.value}`;
                 messages.appendChild(p);
                 input.value = '';
                 messages.scrollTop = messages.scrollHeight;
@@ -1276,7 +1272,7 @@
             const messages = document.getElementById('chatMessages');
             if(input && input.value.trim() !== '' && messages) {
                 const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: var(--neon-teal); text-shadow: 0 0 8px rgba(5, 133, 230, 0.6);">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
+                p.innerHTML = `<strong style="color: #010509;">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
                 messages.appendChild(p);
                 input.value = '';
                 messages.scrollTop = messages.scrollHeight;
