@@ -26,21 +26,16 @@
 
     <style>
         :root {
-            /* PALETA DA IMAGEM */
-            --box-bg: #010509; /* Fundo dos quadros em preto absoluto */
-            --box-border: #010509; /* Bordas dos quadros em preto */
-            
-            /* Detalhes e textos vibrantes da paleta */
+            --box-bg: #010509;
+            --box-border: #010509;
             --neon-blue: #0236a5;
             --neon-magenta: #fe0369;
             --neon-cyan: #0585e6;
             --neon-light-blue: #7cc4fa;
-            
             --text-main: #ffffff;
             --text-highlight: #0585e6;
             --text-accent: #fe0369;
             --text-sub: #7cc4fa;
-            
             --thick-border: 5px solid #010509;
         }
 
@@ -49,7 +44,7 @@
             background-color: #091221;
             color: var(--text-main);
             margin: 0;
-            padding: 40px; /* Margem extra para acomodar a moldura */
+            padding: 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -59,7 +54,6 @@
             box-sizing: border-box;
         }
 
-        /* MOLDURA POR TODA A PÁGINA (ESTILO CHANFRADO CIANO + DETALHES MAGENTA) */
         body::after {
             content: '';
             position: fixed;
@@ -257,6 +251,7 @@
         .chat-box h3 {
             color: var(--neon-magenta);
             text-shadow: 0 0 8px rgba(254, 3, 105, 0.45);
+            margin-bottom: 0;
         }
         .side-panel, .center-panel { display: flex; flex-direction: column; gap: 20px; }
         .column-wrapper { display: flex; flex-direction: column; justify-content: space-between; }
@@ -438,28 +433,103 @@
             overflow: hidden;
             margin-bottom: 20px;
         }
+
+        .chat-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .live-listeners-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(5, 133, 230, 0.14);
+            border: 1.5px solid var(--neon-cyan);
+            color: var(--neon-light-blue);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #25d366;
+            box-shadow: 0 0 8px #25d366;
+        }
+
         .chat-messages {
             flex: 1;
             background: #000000;
             border-radius: 8px;
-            padding: 10px;
+            padding: 12px;
             overflow-y: auto;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-size: 0.92rem;
             border: 2px solid var(--neon-magenta);
             text-align: left;
-            height: 180px;
+            height: 220px;
         }
-        .chat-input-area { display: flex; gap: 8px; }
-        input, button.chat-btn { 
+
+        .chat-msg-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+        }
+
+        .chat-msg-row:last-child {
+            border-bottom: none;
+        }
+
+        .chat-msg-body {
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .chat-msg-meta {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(124, 196, 250, 0.75);
+            margin-top: 2px;
+        }
+
+        .delete-msg-btn {
+            background: rgba(254, 3, 105, 0.18);
+            color: #ffffff;
+            border: 1px solid var(--neon-magenta);
+            border-radius: 5px;
+            padding: 3px 7px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .delete-msg-btn:hover {
+            background: var(--neon-magenta);
+        }
+
+        .chat-input-area { display: flex; gap: 8px; flex-wrap: wrap; }
+        input, button.chat-btn, select { 
             font-family: 'Rajdhani', sans-serif;
             padding: 9px 12px; 
             border-radius: 6px; 
             border: none; 
             font-size: 0.95rem; 
         }
-        input { flex: 1; background: #000000; color: white; border: 2px solid var(--neon-cyan); }
-        input:focus { outline: none; border-color: var(--neon-magenta); box-shadow: 0 0 8px var(--neon-magenta); }
+        input, select { flex: 1; min-width: 140px; background: #000000; color: white; border: 2px solid var(--neon-cyan); }
+        input:focus, select:focus { outline: none; border-color: var(--neon-magenta); box-shadow: 0 0 8px var(--neon-magenta); }
         
         button.chat-btn {
             background: var(--neon-magenta);
@@ -470,6 +540,48 @@
             transition: background 0.2s, border-color 0.2s;
         }
         button.chat-btn:hover { background: var(--neon-cyan); border-color: var(--neon-cyan); }
+
+        .listener-signup-box {
+            margin-top: 12px;
+            background: #000000;
+            border: 1.5px solid var(--neon-cyan);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .listener-signup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--neon-light-blue);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .listener-signup-form {
+            display: none;
+            margin-top: 10px;
+            gap: 8px;
+            flex-direction: column;
+        }
+
+        .listener-signup-form.open {
+            display: flex;
+        }
+
+        .listener-signup-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .listener-status-msg {
+            font-size: 0.82rem;
+            color: var(--neon-light-blue);
+            margin-top: 4px;
+            min-height: 18px;
+        }
         
         .admin-panel {
             background: #000000;
@@ -479,6 +591,13 @@
             margin-top: 10px;
             display: none;
         }
+        .admin-actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
         .admin-toggle {
             background: transparent;
             border: none;
@@ -486,20 +605,39 @@
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 5px;
             text-align: right;
-            display: block;
-            width: 100%;
         }
         .admin-toggle:hover { color: var(--neon-cyan); }
+
+        .admin-logout-btn {
+            background: transparent;
+            border: 1px solid rgba(124, 196, 250, 0.5);
+            color: var(--neon-light-blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 5px;
+            padding: 3px 8px;
+            cursor: pointer;
+            display: none;
+        }
+        .admin-logout-btn:hover {
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
 
         .admin-visitor-counter {
             background: rgba(254, 3, 105, 0.12);
             border: 1px dashed var(--neon-magenta);
-            padding: 8px 12px;
+            padding: 8px 10px;
             border-radius: 6px;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--neon-magenta);
             font-weight: 700;
             display: flex;
@@ -510,7 +648,17 @@
             color: var(--neon-cyan);
             font-weight: bold;
             font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-            font-size: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .registered-listeners-box {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(5, 133, 230, 0.35);
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 0.82rem;
+            color: var(--neon-light-blue);
         }
 
         .external-platforms { margin-top: 15px; display: flex; justify-content: center; gap: 12px; }
@@ -541,15 +689,6 @@
             margin-bottom: 20px;
         }
         .side-art-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(120%); }
-
-        .side-profile-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            width: 100%; padding: 10px; border-radius: 8px; text-decoration: none;
-            font-weight: bold; font-size: 0.9rem; color: #ffffff; box-sizing: border-box;
-            border: 2px solid var(--neon-magenta); margin-top: 15px; background: var(--neon-blue);
-            transition: background 0.2s;
-        }
-        .side-profile-btn:hover { background: var(--neon-magenta); border-color: var(--neon-magenta); }
 
         .share-modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -627,7 +766,6 @@
         <!-- COLUNA ESQUERDA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <!-- SPOTIFY EMBED 1 -->
                 <div class="solid-color-card spotify-embed-card">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0hXLbaCqIXoNVheEmioD0t?utm_source=generator&si=25b8d5905eac4ea1" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -691,7 +829,6 @@
 
                     <p id="now-playing">Clique no botão abaixo para sintonizar a rádio...</p>
 
-                    <!-- BOTÃO OBRIGATÓRIO PARA LIBERTAR O ÁUDIO NO NAVEGADOR -->
                     <div id="playTriggerBox" style="margin-bottom: 15px;">
                         <button onclick="ligarSomOuvinte()" style="
                             font-family: 'Orbitron', sans-serif;
@@ -744,32 +881,92 @@
                     </div>
                 </div>
 
+                <!-- CHAT PERSISTENTE, VISITANTES ATIVOS E CADASTRO DE OUVINTE -->
                 <div class="chat-box">
-                    <h3>💬 Chat & Mural ao Vivo</h3>
+                    <div class="chat-header-bar">
+                        <h3>💬 Chat & Mural ao Vivo</h3>
+                        <span class="live-listeners-badge" title="Ouvintes ativos na rádio neste instante">
+                            <span class="live-dot"></span>
+                            <span id="activeListenersCount">1</span> ativo(s) agora
+                        </span>
+                    </div>
+
                     <div class="chat-messages" id="chatMessages">
-                        <p style="color: var(--neon-magenta);"><strong>Sistema:</strong> Conectado ao estúdio virtual da Rádio Ranzinza!</p>
+                        <div class="chat-msg-row">
+                            <div class="chat-msg-body" style="color: var(--neon-magenta);">
+                                <strong>Sistema:</strong> Carregando mural persistente da Rádio Ranzinza...
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="chat-input-area" id="listenerInputArea">
-                        <input type="text" id="chatInput" placeholder="Escreva a sua mensagem...">
+                        <input type="text" id="chatAuthorInput" placeholder="Seu nome (opcional)" style="max-width: 170px;">
+                        <input type="text" id="chatInput" placeholder="Escreva a sua mensagem (fica salva até o Host apagar)...">
                         <button class="chat-btn" onclick="enviarMensagemOuvinte()">Enviar</button>
                     </div>
 
-                    <!-- BOTÃO DISCRETO PARA ACESSAR O PAINEL COM SENHA -->
-                    <button class="admin-toggle" onclick="solicitarSenhaAdmin()">🔒 Painel do Estúdio (Admin)</button>
+                    <!-- CADASTRO DE OUVINTE -->
+                    <div class="listener-signup-box">
+                        <div class="listener-signup-header" onclick="alternarCadastroOuvinte()">
+                            <span>🙋‍♀️🙋‍♂️ Cadastre-se como Ouvinte da Rádio Ranzinza</span>
+                            <span id="signupToggleIcon">+ Abrir</span>
+                        </div>
+                        <form class="listener-signup-form" id="listenerSignupForm" onsubmit="cadastrarOuvinte(event)">
+                            <div class="listener-signup-row">
+                                <input type="text" id="listenerName" placeholder="Seu nome ou apelido *" required>
+                                <input type="text" id="listenerCity" placeholder="Cidade / Estado (ex: Dourados - MS)">
+                            </div>
+                            <div class="listener-signup-row">
+                                <input type="text" id="listenerContact" placeholder="E-mail ou @rede (opcional)">
+                                <select id="listenerGenre">
+                                    <option value="Todos os estilos">Estilo favorito: Todos</option>
+                                    <option value="Eletrônica / 432Hz">Eletrônica / 432Hz</option>
+                                    <option value="Sertanejo">Sertanejo</option>
+                                    <option value="New Age">New Age</option>
+                                    <option value="Pop">Pop</option>
+                                    <option value="Rock">Rock</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="chat-btn" style="background: var(--neon-blue); border-color: var(--neon-cyan);">
+                                ✨ Entrar para a Comunidade de Ouvintes
+                            </button>
+                            <div class="listener-status-msg" id="listenerSignupStatus"></div>
+                        </form>
+                    </div>
+
+                    <!-- CONTROLES DO ADMIN -->
+                    <div class="admin-actions-row">
+                        <button type="button" class="admin-logout-btn" id="adminLogoutBtn" onclick="sairSessaoAdmin()">
+                            🔓 Sair do modo Host
+                        </button>
+                        <button type="button" class="admin-toggle" id="adminToggleBtn" onclick="solicitarSenhaAdmin()">
+                            🔒 Painel do Estúdio (Admin)
+                        </button>
+                    </div>
 
                     <!-- PAINEL DO ADMIN PROTEGIDO -->
                     <div class="admin-panel" id="adminPanel">
-                        <!-- CONTADOR DE VISITANTES EM NUVEM -->
-                        <div class="admin-visitor-counter">
-                            <span>👥 Acessos Totais (Firebase):</span>
-                            <span class="visitor-number" id="visitorCountDisplay">...</span>
+                        <div class="admin-stats-grid">
+                            <div class="admin-visitor-counter">
+                                <span>👥 Acessos Totais:</span>
+                                <span class="visitor-number" id="visitorCountDisplay">...</span>
+                            </div>
+                            <div class="admin-visitor-counter">
+                                <span>🟢 Online Agora:</span>
+                                <span class="visitor-number" id="adminActiveListenersDisplay">...</span>
+                            </div>
                         </div>
 
-                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--neon-magenta); font-weight: bold;">⚡ Painel de Controle // Rádio Ranzinza (Host)</p>
+                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--neon-magenta); font-weight: bold;">
+                            ⚡ Painel de Controle // Rádio Ranzinza (Host) — Clique na lixeira ao lado de qualquer mensagem para apagar.
+                        </p>
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="adminInput" placeholder="Transmitir recado oficial como Host...">
                             <button class="chat-btn" onclick="enviarMensagemAdmin()">Transmitir Recado</button>
+                        </div>
+
+                        <div class="registered-listeners-box" id="registeredListenersList">
+                            <strong>📋 Ouvintes cadastrados:</strong> carregando...
                         </div>
                     </div>
                 </div>
@@ -783,7 +980,6 @@
         <!-- COLUNA DIREITA -->
         <div class="column-wrapper">
             <div class="side-panel">
-                <!-- SPOTIFY EMBED 2 -->
                 <div class="solid-color-card spotify-embed-card">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2mNEyo2OFa3hRNhNdXlDRa?utm_source=generator&si=42164c6c57fc42fb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -815,7 +1011,6 @@
 
     <!-- SCRIPT DE EXECUÇÃO -->
     <script>
-        // CONFIGURAÇÃO DO FIREBASE
         const firebaseConfig = {
             apiKey: "AIzaSyCqnt1IvGA-UN-EUzoMQharvNxwjQCWcBE",
             authDomain: "radio-ranzinza.firebaseapp.com",
@@ -920,6 +1115,13 @@
         let somLiberadoOuvinte = false;
         let executandoJingleVoz = false;
         let playerAtivo = 1;
+        let isAdminAuthenticated = false;
+        let unsubscribeListenersList = null;
+        let unsubscribeVisitorsDoc = null;
+
+        const sessionId = sessionStorage.getItem('ranzinza_session_id') ||
+            ('sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9));
+        sessionStorage.setItem('ranzinza_session_id', sessionId);
 
         window.addEventListener('DOMContentLoaded', () => {
             criarMarcacoesRelogio('faceUTC');
@@ -931,11 +1133,19 @@
             if (audio1Ref) audio1Ref.volume = 0.8;
             if (audio2Ref) audio2Ref.volume = 0.8;
 
+            const savedListenerName = localStorage.getItem('ranzinza_listener_name');
+            if (savedListenerName) {
+                const authorInput = document.getElementById('chatAuthorInput');
+                if (authorInput) authorInput.value = savedListenerName;
+            }
+
             construirGradeDoDiaEAfinarIndice();
             registrarVisitanteFirebase();
+            iniciarPresencaAtiva();
+            ouvirMensagensPersistentes();
+            configurarObservadorAdmin();
         });
 
-        // FUNÇÃO EXECUTADA AO CLICAR NO BOTÃO DE LIGAR O SOM (LIBERADO PELO NAVEGADOR)
         function ligarSomOuvinte() {
             somLiberadoOuvinte = true;
             const triggerBox = document.getElementById('playTriggerBox');
@@ -1061,6 +1271,7 @@
             }
         }
 
+        // --- VISITANTES TOTAIS NO FIREBASE ---
         function registrarVisitanteFirebase() {
             const docRef = db.collection("estatisticas").doc("visitas");
 
@@ -1078,23 +1289,276 @@
                     sessionStorage.setItem('visitante_contado', 'true');
                 }).catch((err) => console.log("Erro ao atualizar visitas:", err));
             }
+        }
 
-            auth.onAuthStateChanged((user) => {
-                if (user) {
-                    docRef.get().then((doc) => {
-                        if (doc.exists) {
-                            document.getElementById('visitorCountDisplay').innerText = doc.data().total;
-                        }
-                    }).catch((err) => console.log("Erro ao ler visitas:", err));
-                }
+        // --- VISITANTES ATIVOS NAQUELE INSTANTE ---
+        function iniciarPresencaAtiva() {
+            const presencaRef = db.collection("presenca_ouvintes").doc(sessionId);
+
+            const atualizarBatimento = () => {
+                const nomeOuvinte = (localStorage.getItem('ranzinza_listener_name') || '').trim();
+                presencaRef.set({
+                    sessionId: sessionId,
+                    listenerName: nomeOuvinte || 'Ouvinte',
+                    lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }).catch(() => {});
+            };
+
+            atualizarBatimento();
+            setInterval(atualizarBatimento, 25000);
+
+            window.addEventListener('beforeunload', () => {
+                presencaRef.delete().catch(() => {});
             });
+
+            db.collection("presenca_ouvintes").onSnapshot((snapshot) => {
+                const agoraMs = Date.now();
+                const janelaAtivaMs = 65000; // Considera ativo quem enviou sinal nos últimos 65s
+                let ativos = 0;
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (data.lastSeen && typeof data.lastSeen.toMillis === 'function') {
+                        if ((agoraMs - data.lastSeen.toMillis()) <= janelaAtivaMs) {
+                            ativos++;
+                        }
+                    } else {
+                        ativos++;
+                    }
+                });
+
+                const countEl = document.getElementById('activeListenersCount');
+                const adminCountEl = document.getElementById('adminActiveListenersDisplay');
+                const totalAtivos = Math.max(1, ativos);
+                if (countEl) countEl.innerText = totalAtivos;
+                if (adminCountEl) adminCountEl.innerText = totalAtivos;
+            }, (err) => {
+                console.log("Erro ao acompanhar visitantes ativos:", err);
+            });
+        }
+
+        // --- MURAL DE CHAT PERSISTENTE (APAGADO APENAS PELO ADMIN) ---
+        function escaparHtml(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        function ouvirMensagensPersistentes() {
+            const messagesBox = document.getElementById('chatMessages');
+            if (!messagesBox) return;
+
+            db.collection("chat_mensagens")
+                .orderBy("createdAt", "asc")
+                .limitToLast(150)
+                .onSnapshot((snapshot) => {
+                    renderizarMensagensChat(snapshot);
+                }, (err) => {
+                    console.log("Erro ao carregar mensagens:", err);
+                });
+        }
+
+        function renderizarMensagensChat(snapshot) {
+            const messagesBox = document.getElementById('chatMessages');
+            if (!messagesBox) return;
+
+            messagesBox.innerHTML = '';
+
+            const systemRow = document.createElement('div');
+            systemRow.className = 'chat-msg-row';
+            systemRow.innerHTML = `
+                <div class="chat-msg-body" style="color: var(--neon-magenta);">
+                    <strong>Sistema:</strong> Mural ativo — mensagens ficam salvas até serem apagadas pelo Host.
+                </div>
+            `;
+            messagesBox.appendChild(systemRow);
+
+            snapshot.forEach((doc) => {
+                const msg = doc.data();
+                const row = document.createElement('div');
+                row.className = 'chat-msg-row';
+
+                const isHost = msg.role === 'host';
+                const autorTexto = isHost
+                    ? '📻 Rádio Ranzinza (Host)'
+                    : escaparHtml(msg.author || 'Ouvinte');
+                const corAutor = isHost ? 'var(--neon-magenta)' : 'var(--neon-cyan)';
+                const sombraAutor = isHost ? 'text-shadow: 0 0 8px rgba(254, 3, 105, 0.5);' : '';
+                const textoSeguro = escaparHtml(msg.text || '');
+
+                let horaFormatada = '';
+                if (msg.createdAt && typeof msg.createdAt.toDate === 'function') {
+                    horaFormatada = msg.createdAt.toDate().toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+
+                const deleteBtnHtml = isAdminAuthenticated
+                    ? `<button type="button" class="delete-msg-btn" title="Apagar mensagem" onclick="apagarMensagemAdmin('${doc.id}')">🗑️</button>`
+                    : '';
+
+                row.innerHTML = `
+                    <div class="chat-msg-body">
+                        <strong style="color: ${corAutor}; ${sombraAutor}">${autorTexto}:</strong> ${textoSeguro}
+                        ${horaFormatada ? `<span class="chat-msg-meta">${horaFormatada}</span>` : ''}
+                    </div>
+                    ${deleteBtnHtml}
+                `;
+
+                messagesBox.appendChild(row);
+            });
+
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+
+        function enviarMensagemOuvinte() {
+            const input = document.getElementById('chatInput');
+            const authorInput = document.getElementById('chatAuthorInput');
+            if (!input) return;
+
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            const nomeAutor = ((authorInput && authorInput.value.trim()) || localStorage.getItem('ranzinza_listener_name') || 'Ouvinte').slice(0, 35);
+            if (authorInput && authorInput.value.trim()) {
+                localStorage.setItem('ranzinza_listener_name', nomeAutor);
+            }
+
+            db.collection("chat_mensagens").add({
+                role: 'listener',
+                author: nomeAutor,
+                text: texto.slice(0, 400),
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                input.value = '';
+            }).catch((err) => {
+                alert("Não foi possível enviar a mensagem no momento.");
+                console.log(err);
+            });
+        }
+
+        function enviarMensagemAdmin() {
+            if (!isAdminAuthenticated || !auth.currentUser) {
+                alert("Faça login como Administrador primeiro.");
+                return;
+            }
+
+            const input = document.getElementById('adminInput');
+            if (!input) return;
+
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            db.collection("chat_mensagens").add({
+                role: 'host',
+                author: 'Rádio Ranzinza (Host)',
+                text: texto.slice(0, 500),
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                input.value = '';
+            }).catch((err) => {
+                alert("Erro ao transmitir recado como Host.");
+                console.log(err);
+            });
+        }
+
+        function apagarMensagemAdmin(docId) {
+            if (!isAdminAuthenticated || !auth.currentUser) {
+                alert("Apenas o Administrador autenticado pode apagar mensagens.");
+                return;
+            }
+
+            if (!confirm("Deseja apagar esta mensagem permanentemente do mural?")) return;
+
+            db.collection("chat_mensagens").doc(docId).delete().catch((err) => {
+                alert("Erro ao apagar mensagem. Verifique as regras do Firestore.");
+                console.log(err);
+            });
+        }
+
+        // --- AUTENTICAÇÃO DO ADMIN NO FIREBASE AUTH ---
+        function configurarObservadorAdmin() {
+            auth.onAuthStateChanged((user) => {
+                isAdminAuthenticated = Boolean(user);
+                const logoutBtn = document.getElementById('adminLogoutBtn');
+                const toggleBtn = document.getElementById('adminToggleBtn');
+                const panel = document.getElementById('adminPanel');
+
+                if (logoutBtn) logoutBtn.style.display = isAdminAuthenticated ? 'inline-block' : 'none';
+                if (toggleBtn) {
+                    toggleBtn.innerText = isAdminAuthenticated
+                        ? '🎛️ Alternar Painel Host (Autenticado)'
+                        : '🔒 Painel do Estúdio (Admin)';
+                }
+
+                if (isAdminAuthenticated) {
+                    if (panel) panel.style.display = 'block';
+                    carregarEstatisticasAdmin();
+                    carregarOuvintesCadastradosAdmin();
+                } else {
+                    if (panel) panel.style.display = 'none';
+                    if (typeof unsubscribeListenersList === 'function') unsubscribeListenersList();
+                    if (typeof unsubscribeVisitorsDoc === 'function') unsubscribeVisitorsDoc();
+                }
+
+                // Atualiza botões de apagar nas mensagens visíveis
+                db.collection("chat_mensagens").orderBy("createdAt", "asc").limitToLast(150).get()
+                    .then((snap) => renderizarMensagensChat(snap))
+                    .catch(() => {});
+            });
+        }
+
+        function carregarEstatisticasAdmin() {
+            if (typeof unsubscribeVisitorsDoc === 'function') unsubscribeVisitorsDoc();
+            unsubscribeVisitorsDoc = db.collection("estatisticas").doc("visitas")
+                .onSnapshot((doc) => {
+                    const el = document.getElementById('visitorCountDisplay');
+                    if (el && doc.exists) {
+                        el.innerText = doc.data().total ?? 0;
+                    }
+                }, (err) => console.log("Erro ao ler estatísticas:", err));
+        }
+
+        function carregarOuvintesCadastradosAdmin() {
+            const box = document.getElementById('registeredListenersList');
+            if (!box) return;
+            if (typeof unsubscribeListenersList === 'function') unsubscribeListenersList();
+
+            unsubscribeListenersList = db.collection("ouvintes_cadastrados")
+                .orderBy("createdAt", "desc")
+                .limit(50)
+                .onSnapshot((snapshot) => {
+                    if (snapshot.empty) {
+                        box.innerHTML = '<strong>📋 Ouvintes cadastrados (0):</strong> nenhum cadastro ainda.';
+                        return;
+                    }
+                    const itens = [];
+                    snapshot.forEach((doc) => {
+                        const d = doc.data();
+                        const nome = escaparHtml(d.name || 'Ouvinte');
+                        const cidade = d.city ? ` (${escaparHtml(d.city)})` : '';
+                        const estilo = d.favoriteGenre ? ` • ${escaparHtml(d.favoriteGenre)}` : '';
+                        const contato = d.contact ? ` — ${escaparHtml(d.contact)}` : '';
+                        itens.push(`<div>• <strong>${nome}</strong>${cidade}${estilo}${contato}</div>`);
+                    });
+                    box.innerHTML = `<strong>📋 Ouvintes cadastrados (${snapshot.size}):</strong>${itens.join('')}`;
+                }, (err) => {
+                    box.innerHTML = '<strong>📋 Ouvintes cadastrados:</strong> permissão restrita ao Host.';
+                    console.log(err);
+                });
         }
 
         function solicitarSenhaAdmin() {
             const panel = document.getElementById('adminPanel');
 
             if (auth.currentUser) {
-                panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+                isAdminAuthenticated = true;
+                if (panel) {
+                    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+                }
+                carregarEstatisticasAdmin();
+                carregarOuvintesCadastradosAdmin();
                 return;
             }
 
@@ -1104,20 +1568,71 @@
             const senhaAdmin = prompt("Digite a senha de Administrador (Host):");
             if (!senhaAdmin) return;
 
-            auth.signInWithEmailAndPassword(emailAdmin, senhaAdmin)
+            auth.signInWithEmailAndPassword(emailAdmin.trim(), senhaAdmin)
                 .then(() => {
-                    panel.style.display = 'block';
-                    return db.collection("estatisticas").doc("visitas").get();
-                })
-                .then((doc) => {
-                    if (doc && doc.exists) {
-                        document.getElementById('visitorCountDisplay').innerText = doc.data().total;
-                    }
-                    alert("Acesso autorizado! Painel de controle e contador revelados.");
+                    alert("Acesso autorizado! Painel de Host, contador e moderação liberados.");
                 })
                 .catch(() => {
                     alert("E-mail ou senha incorretos! Acesso negado.");
                 });
+        }
+
+        function sairSessaoAdmin() {
+            auth.signOut().then(() => {
+                alert("Sessão de Administrador encerrada.");
+            }).catch(() => {});
+        }
+
+        // --- CADASTRO DE OUVINTE ---
+        function alternarCadastroOuvinte() {
+            const form = document.getElementById('listenerSignupForm');
+            const icon = document.getElementById('signupToggleIcon');
+            if (!form || !icon) return;
+            const aberto = form.classList.toggle('open');
+            icon.innerText = aberto ? '− Fechar' : '+ Abrir';
+        }
+
+        function cadastrarOuvinte(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('listenerName');
+            const cityInput = document.getElementById('listenerCity');
+            const contactInput = document.getElementById('listenerContact');
+            const genreSelect = document.getElementById('listenerGenre');
+            const statusEl = document.getElementById('listenerSignupStatus');
+
+            const nome = (nameInput.value || '').trim();
+            const cidade = (cityInput.value || '').trim();
+            const contato = (contactInput.value || '').trim();
+            const estilo = (genreSelect.value || 'Todos os estilos').trim();
+
+            if (!nome) {
+                statusEl.innerText = "Por favor, informe o seu nome ou apelido.";
+                return;
+            }
+
+            statusEl.innerText = "Salvando seu cadastro no estúdio...";
+
+            db.collection("ouvintes_cadastrados").add({
+                name: nome.slice(0, 60),
+                city: cidade.slice(0, 60),
+                contact: contato.slice(0, 80),
+                favoriteGenre: estilo,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                localStorage.setItem('ranzinza_listener_name', nome);
+                const chatAuthor = document.getElementById('chatAuthorInput');
+                if (chatAuthor) chatAuthor.value = nome;
+
+                statusEl.style.color = "#25d366";
+                statusEl.innerText = `Cadastro concluído, ${nome}! Seu nome já ficou salvo para o chat.`;
+                nameInput.value = '';
+                cityInput.value = '';
+                contactInput.value = '';
+            }).catch((err) => {
+                statusEl.style.color = "var(--neon-magenta)";
+                statusEl.innerText = "Não foi possível concluir o cadastro agora.";
+                console.log(err);
+            });
         }
 
         function criarMarcacoesRelogio(faceId) {
@@ -1229,30 +1744,6 @@
             if (a1) a1.volume = vol;
             if (a2) a2.volume = vol;
             document.getElementById('volumePercent').innerText = `${valor}%`;
-        }
-
-        function enviarMensagemOuvinte() {
-            const input = document.getElementById('chatInput');
-            const messages = document.getElementById('chatMessages');
-            if(input && input.value.trim() !== '' && messages) {
-                const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: var(--neon-cyan);">Ouvinte:</strong> ${input.value}`;
-                messages.appendChild(p);
-                input.value = '';
-                messages.scrollTop = messages.scrollHeight;
-            }
-        }
-
-        function enviarMensagemAdmin() {
-            const input = document.getElementById('adminInput');
-            const messages = document.getElementById('chatMessages');
-            if(input && input.value.trim() !== '' && messages) {
-                const p = document.createElement('p');
-                p.innerHTML = `<strong style="color: var(--neon-magenta); text-shadow: 0 0 8px rgba(254, 3, 105, 0.5);">📻 Rádio Ranzinza (Host):</strong> ${input.value}`;
-                messages.appendChild(p);
-                input.value = '';
-                messages.scrollTop = messages.scrollHeight;
-            }
         }
     </script>
 </body>
