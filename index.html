@@ -87,20 +87,33 @@
             content: '';
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #0d0f12;
-            background-image: 
-                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
-                radial-gradient(rgba(0, 0, 0, 0.45) 1px, transparent 0),
-                repeating-linear-gradient(
-                    45deg,
-                    rgba(255, 255, 255, 0.015) 0px,
-                    rgba(255, 255, 255, 0.015) 2px,
-                    rgba(0, 0, 0, 0.25) 2px,
-                    rgba(0, 0, 0, 0.25) 4px
+            background-color: #030508;
+            background-image:
+                /* Reflexo principal de luz em diagonal (efeito laca/espelho) */
+                linear-gradient(
+                    125deg,
+                    rgba(255, 255, 255, 0.00) 0%,
+                    rgba(255, 255, 255, 0.03) 18%,
+                    rgba(255, 255, 255, 0.14) 22%,
+                    rgba(255, 255, 255, 0.02) 26%,
+                    rgba(255, 255, 255, 0.00) 45%,
+                    rgba(124, 196, 250, 0.06) 49%,
+                    rgba(255, 255, 255, 0.18) 51%,
+                    rgba(255, 255, 255, 0.03) 55%,
+                    rgba(255, 255, 255, 0.00) 78%,
+                    rgba(255, 255, 255, 0.10) 84%,
+                    rgba(255, 255, 255, 0.00) 90%
                 ),
-                radial-gradient(circle at 50% 35%, #1a1d24 0%, #0b0d10 65%, #050608 100%);
-            background-size: 6px 6px, 6px 6px, 10px 10px, 100% 100%;
-            background-position: 0 0, 3px 3px, 0 0, center;
+                /* Reflexo secundário sutil para destacar as frestas verticais */
+                linear-gradient(
+                    180deg,
+                    rgba(180, 220, 255, 0.08) 0%,
+                    rgba(0, 0, 0, 0.9) 48%,
+                    rgba(255, 255, 255, 0.05) 52%,
+                    rgba(0, 0, 0, 0.95) 100%
+                );
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
             z-index: -2;
         }
         
